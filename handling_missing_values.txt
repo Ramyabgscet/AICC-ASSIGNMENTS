@@ -1,0 +1,23 @@
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+print(df.head())
+
+print(df.isnull().sum())
+
+df = df.dropna()
+
+df['Age'] = df['Age'].fillna(df['Age'].mean())   
+df['City'] = df['City'].fillna('Unknown')           
+
+df = df.drop_duplicates()
+
+df['Name'] = df['Name'].str.lower()      
+df['City'] = df['City'].str.strip()     
+df['City'] = df['City'].str.title()     
+
+df['Age'] = df['Age'].astype(int)
+df['Date'] = pd.to_datetime(df['Date'])
+
+df.to_csv("cleaned_data.csv", index=False)

@@ -1,0 +1,18 @@
+pip install genism
+
+import gensim.downloader as api
+
+
+model = api.load("glove-wiki-gigaword-50") 
+
+word_pairs = [
+    ("car", "automobile"),
+    ("happy", "joyful"),
+    ("big", "large"),
+    ("teacher", "student"),
+    ("hot", "cold")
+]
+
+for w1, w2 in word_pairs:
+    similarity = model.similarity(w1, w2)
+    print(f"Similarity between '{w1}' and '{w2}': {similarity:.3f}")

@@ -1,0 +1,68 @@
+5 uses of face/object detection
+
+1) Face Unlock (Security)
+Used in phones and laptops to unlock devices using your face.
+Fast authentication
+Used by companies like Apple and Samsung
+
+2) Surveillance & Safety
+Cameras detect suspicious activity or unknown faces.
+Airports, banks, public places
+Helps in crime prevention
+
+
+3) Autonomous Vehicles
+Detects objects like: pedestrians, cars, traffic signs
+Used by companies like Tesla
+
+4) Retail Analytics
+Stores analyze:
+customer movement
+product interaction
+Used by companies like Amazon (Amazon Go stores)
+
+5) Healthcare Monitoring
+Detects:
+patient movement
+falls (elderly care)
+mask detection (COVID-era systems)
+
+
+Design one solution:Smart Attendance System (Face Detection)
+
+Let’s design a Face Recognition Attendance System—a very common and useful project.
+
+import face_recognition
+import cv2
+
+
+known_image = face_recognition.load_image_file("person.jpg")
+known_encoding = face_recognition.face_encodings(known_image)[0]
+
+video = cv2.VideoCapture(0)
+
+while True:
+    ret, frame = video.read()
+    
+    rgb = frame[:, :, ::-1]
+    faces = face_recognition.face_locations(rgb)
+    encodings = face_recognition.face_encodings(rgb, faces)
+    
+    for encoding, (top, right, bottom, left) in zip(encodings, faces):
+        match = face_recognition.compare_faces([known_encoding], encoding)[0]
+        
+        if match:
+            cv2.putText(frame, "Present", (left, top-10),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0,255,0), 2)
+    
+    cv2.imshow("Attendance System", frame)
+    
+    if cv2.waitKey(1) == 27:
+        break
+
+video.release()
+cv2.destroyAllWindows()
+
+
+
+

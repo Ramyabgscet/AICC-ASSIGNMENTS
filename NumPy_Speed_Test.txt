@@ -1,0 +1,29 @@
+import time
+import numpy as np
+
+n = 1_000_000
+py_list = list(range(n))
+np_array = np.arange(n)
+
+
+start = time.time()
+py_result = [x * 2 for x in py_list]
+end = time.time()
+print("Python List Time:", end - start)
+
+start = time.time()
+np_result = np_array * 2
+end = time.time()
+print("NumPy Array Time:", end - start)
+
+Key Observations:
+1.Speed Difference:
+NumPy arrays are much faster than Python lists
+Lists use slower Python loops
+
+2.Memory Efficiency
+NumPy arrays use less memory
+
+3.Mathematical Operations
+NumPy supports element-wise operations directly
+Lists require loops or list comprehension

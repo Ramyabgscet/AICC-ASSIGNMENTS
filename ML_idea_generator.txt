@@ -1,0 +1,32 @@
+College:
+Student Performance Prediction
+Input: Attendance %, assignment scores, study hours, past grades, participation
+Output: Final grade / pass–fail probability
+
+
+Course Recommendation System
+Input: Student interests, past courses, grades, career goals
+Output: List of recommended courses
+
+
+Healthcare:
+Disease Prediction
+Input: Symptoms, age, medical history, lab results
+Output: Predicted disease or probability distribution
+
+Medical Image Diagnosis
+Input: X-ray / MRI / CT scan image
+Output: Classification (e.g., tumor / no tumor)
+
+Shopping / E-commerce:
+Product Recommendation System
+Input: User browsing history, purchases, ratings
+Output: Recommended products
+
+Price Prediction
+Input: Product features, brand, demand, competitor prices
+Output: Optimal price
+
+Fraud Detection in Transactions
+Input: Transaction amount, location, device, history
+Output: Fraud probability (yes/no)

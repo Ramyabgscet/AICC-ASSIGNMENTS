@@ -1,0 +1,46 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+sales = [120, 150, 170, 160, 180, 210]
+
+
+categories = {
+    "Electronics": 350,
+    "Clothing": 250,
+    "Home Goods": 200,
+    "Sports": 150
+}
+
+df = pd.DataFrame({"Month": months, "Sales": sales})
+
+plt.figure()
+plt.bar(df["Month"], df["Sales"])
+plt.title("Monthly Sales (Bar Chart)")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.show()
+
+plt.figure()
+plt.pie(categories.values(), labels=categories.keys(), autopct='%1.1f%%')
+plt.title("Sales Distribution by Category (Pie Chart)")
+plt.show()
+
+plt.figure()
+plt.hist(df["Sales"], bins=5)
+plt.title("Sales Distribution (Histogram)")
+plt.xlabel("Sales")
+plt.ylabel("Frequency")
+plt.show()
+
+Short data story: 
+Over the six-month period, sales show a clear upward trend. Starting at 120 in January, revenue steadily increases, reaching a peak of 210 in June.  
+The bar chart highlights consistent month-to-month growth, while the histogram shows most sales values clustering in the higher range (150–210), indicating improving performance over time. 
+The pie chart reveals that Electronics dominates total sales, contributing the largest share, followed by Clothing. Sports generate the smallest portion, suggesting potential room for growth in that category.
+ Key Insights: 
+• Overall upward sales trend 
+• Strong performance in Electronics 
+• Opportunity to grow lower-performing categories 
+• Increasing consistency in higher monthly revenue

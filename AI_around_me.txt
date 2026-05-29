@@ -1,0 +1,29 @@
+Google Maps
+ML behind it: Uses historical traffic data + real-time GPS signals to predict fastest routes and travel time.
+
+YouTube
+ML behind it: Recommender systems learn from your watch history, clicks, and watch time to suggest videos.
+
+Instagram
+ML behind it: Feed ranking models prioritise posts based on engagement patterns and your interactions.
+
+Amazon
+ML behind it: Collaborative filtering and user behaviour models recommend products you’re likely to buy.
+
+Gmail
+ML behind it: Spam filters classify emails using trained models on labelled spam vs. non-spam data.
+
+Netflix
+ML behind it: Predicts what you’ll watch next using viewing history and similar user patterns.
+
+Google Photos
+ML behind it: A CNN maps your face to a high-dimensional embedding vector; unlock succeeds when the live-capture embedding is within a learned distance threshold of the enrolled one.
+
+Google Assistant
+ML behind it: Speech recognition + NLP models convert voice to text and understand intent.
+
+Spotify
+ML behind it: Learns your listening habits to generate personalised playlists and song suggestions.
+
+Google Keyboard
+ML behind it: Predictive text models (like language models) suggest next words based on typing patterns.

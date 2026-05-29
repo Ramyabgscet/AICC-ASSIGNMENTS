@@ -1,0 +1,33 @@
+import pandas as pd
+import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+
+data = {
+    'Area': [1000, 1500, 1800, 2400, 3000, 3500, 4000],
+    'Price': [200000, 300000, 350000, 450000, 500000, 600000, 650000]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+X = df[['Area']]
+y = df['Price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+new_area = np.array([[2000]])
+predicted_price = model.predict(new_area)
+
+print("Predicted Price:", predicted_price[0])
+
+plt.scatter(X, y)
+plt.plot(X, model.predict(X))
+plt.xlabel("Area")
+plt.ylabel("Price")
+plt.title("House Price Prediction")
+plt.show()

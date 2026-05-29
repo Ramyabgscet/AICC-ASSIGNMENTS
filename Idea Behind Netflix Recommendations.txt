@@ -1,0 +1,62 @@
+Idea Behind Netflix Recommendations:
+
+Platforms like Netflix recommend movies based on:
+What you watched
+What similar users liked
+What similar movies are like
+
+ This is called Collaborative Filtering.
+
+How KNN is Used:
+
+K-Nearest Neighbors (KNN) finds similarity:
+Between users (User-based filtering)
+Or between movies (Item-based filtering)
+
+Steps:
+
+Create a user–movie matrix
+Measure similarity (Euclidean / Cosine)
+Find K nearest neighbors
+Recommend based on neighbors’ preferences
+
+ User  Movie A  Movie B  Movie C 
+
+ U1          5         3                0       
+ U2          4        0                 0       
+ U3          1        1                 0       
+ U4          0        0                 5       
+
+
+Recommendation Logic
+
+U1 is similar to U2
+
+U2 likes Movie A
+
+So recommend similar unseen movies to U1
+
+
+Python code:
+import pandas as pd
+from sklearn.metrics.pairwise import cosine_similarity
+
+# User-Movie Matrix
+data = {
+    'Movie A': [5, 4, 1, 0],
+    'Movie B': [3, 0, 1, 0],
+    'Movie C': [0, 0, 0, 5]
+}
+
+df = pd.DataFrame(data, index=['U1', 'U2', 'U3', 'U4'])
+
+# Compute similarity between users
+similarity = cosine_similarity(df)
+
+sim_df = pd.DataFrame(similarity, index=df.index, columns=df.index)
+
+print("User Similarity Matrix:\n", sim_df)
+
+# Find most similar user to U1
+print("\nMost similar to U1:")
+print(sim_df['U1'].sort_values(ascending=False))

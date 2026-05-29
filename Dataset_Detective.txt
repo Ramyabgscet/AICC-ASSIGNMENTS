@@ -1,0 +1,25 @@
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+print(df.head())
+
+max_values = df.max(numeric_only=True)
+
+highest_column = max_values.idxmax()
+highest_value = max_values.max()
+
+print("Column with highest value:", highest_column)
+print("Highest value:", highest_value)
+
+missing_values = df.isnull().sum()
+print(missing_values)
+
+print("Rows, Columns:", df.shape)
+
+print("Top missing columns:\n", missing_values.sort_values(ascending=False).head())
+
+print(df.describe())
+
+print(df.corr(numeric_only=True))
+
+print(df.mode().iloc[0])
